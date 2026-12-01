@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FreeAI - Create Anything</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+
+  background: #090b12;
+
+  color: white;
+
+}
+
+header {
+
+  padding: 22px;
+
+  border-bottom: 1px solid #252a38;
+
+  font-size: 24px;
+
+  font-weight: bold;
+
+}
+
+header span { color: #8b6cff; }
+
+main {
+
+  max-width: 650px;
+
+  margin: 65px auto;
+
+  padding: 20px;
+
+  text-align: center;
+
+}
+
+h1 { font-size: 42px; }
+
+h1 span { color: #9879ff; }
+
+p { color: #a7a9b8; line-height: 1.6; }
+
+.panel {
+
+  background: #141824;
+
+  border: 1px solid #30364a;
+
+  border-radius: 18px;
+
+  padding: 22px;
+
+  margin-top: 30px;
+
+  text-align: left;
+
+}
+
+textarea {
+
+  width: 100%;
+
+  min-height: 110px;
+
+  background: #090d17;
+
+  color: white;
+
+  border: 1px solid #343b50;
+
+  border-radius: 12px;
+
+  padding: 15px;
+
+  font-size: 16px;
+
+}
+
+.upload {
+
+  display: block;
+
+  margin: 18px 0;
+
+  padding: 22px;
+
+  border: 2px dashed #6552a7;
+
+  border-radius: 12px;
+
+  text-align: center;
+
+  color: #c5b7ff;
+
+}
+
+input[type=file] { max-width: 100%; margin-top: 12px; }
+
+button {
+
+  width: 100%;
+
+  padding: 16px;
+
+  border: 0;
+
+  border-radius: 12px;
+
+  background: #8062ed;
+
+  color: white;
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+}
+
+#preview {
+
+  max-width: 100%;
+
+  margin-top: 15px;
+
+  border-radius: 12px;
+
+}
+
+footer { color: #777; text-align: center; padding: 30px; }
+
+</style>
+
+</head>
+
+<body>
+
+<header>✦ Free<span>AI</span></header>
+
+<main>
+
+  <h1>Create with <span>AI</span></h1>
+
+  <p>Your creative space for AI photo and video tools.</p>
+
+  <div class="panel">
+
+    <h3>What would you like to create?</h3>
+
+    <textarea id="prompt" placeholder="Describe what you want the AI to create or edit..."></textarea>
+
+    <label class="upload">
+
+      Upload a picture or video
+
+      <input type="file" id="file" accept="image/*,video/*">
+
+    </label>
+
+    <img id="preview" hidden>
+
+    <button onclick="create()">Generate</button>
+
+    <p id="status"></p>
+
+  </div>
+
+</main>
+
+<footer>FreeAI · Your creativity starts here</footer>
+
+<script>
+
+document.getElementById("file").onchange = function() {
+
+  const file = this.files[0];
+
+  const preview = document.getElementById("preview");
+
+  if (file && file.type.startsWith("image/")) {
+
+    preview.src = URL.createObjectURL(file);
+
+    preview.hidden = false;
+
+  } else {
+
+    preview.hidden = true;
+
+  }
+
+};
+
+function create() {
+
+  document.getElementById("status").textContent =
+
+    "Your website is set up! AI generation will be connected in a later step.";
+
+}
+
+</script>
+
+</body>
+
+</html>
